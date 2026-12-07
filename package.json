@@ -6,9 +6,11 @@
   "description": "A screening agent that reads a job ad and CVs and writes a short fit note per candidate. Every claim carries a verbatim quote that plain code checks against the CV.",
   "scripts": {
     "data": "node scripts/build-data.ts",
-    "dev": "node scripts/build-data.ts && vite build && wrangler dev --port 4240",
+    "dev": "node scripts/build-data.ts && vite build && wrangler dev --assets dist --port 4240",
     "dev:ui": "node scripts/build-data.ts && vite --port 4241",
     "build": "node scripts/build-data.ts && tsc --noEmit && vite build",
+    "build:pages": "node scripts/build-data.ts && tsc --noEmit && vite build --mode pages",
+    "deploy": "node scripts/build-data.ts && tsc --noEmit && wrangler deploy",
     "typecheck": "node scripts/build-data.ts && tsc --noEmit",
     "test": "node scripts/build-data.ts && vitest run",
     "eval": "node scripts/build-data.ts && node evals/run.ts"

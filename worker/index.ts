@@ -1,11 +1,12 @@
 // Cloudflare Worker: the API behind the page, for LIVE mode. Mock mode runs in the browser and
 // never calls it. The OpenRouter key lives here (.dev.vars locally, a secret when deployed),
-// never in the browser.
+// never in the browser. The page itself is on GitHub Pages (PAGE below).
 //
 //   GET  /api/status            -> { live, model, fallback, langfuse }
 //   POST /api/screen { jobId }  -> NDJSON stream of RunEvents (src/core/types.ts), ending in "done"
+//   anything else               -> 301 to the same path on the page
 //
-// Everything else is the static page (dist/), served by the assets binding before this code runs.
+// Locally, `npm run dev` serves the built page from dist/ on the same origin, before this code runs.
 //
 // Spam and cost guard: every live run passes one Durable Object ("Guard"). It is a single
 // instance for the whole world, so the limits are exact however many connections a script opens:
@@ -24,6 +25,11 @@ import { ALL_CVS, jobById } from '../src/data/dataset.ts';
 import { TEXTS } from '../src/data/texts.gen.ts';
 
 export const LIMITS = { perMinute: 20, runsPerMinute: 2, runsPerDay: 10, runsTotalPerDay: 100 };
+
+/** The public page. This Worker's own address only redirects there. */
+const PAGE = 'https://oskarikaile.github.io/screening-agent-demo/';
+/** Other sites whose pages may call the API (local dev calls it from the same origin). */
+const ALLOWED_ORIGINS = [new URL(PAGE).origin];
 
 // Minimal types for the bits of the Workers runtime used here (keeps the DOM types intact).
 interface DOStorage {
@@ -144,23 +150,42 @@ export class Guard {
 export default {
   async fetch(req: Request, env: Env, ctx: Ctx): Promise<Response> {
     const url = new URL(req.url);
-    // Only the demo page may call the API from a browser (same origin).
-    const origin = req.headers.get('origin');
-    if (origin !== null && origin !== url.origin) return json({ error: 'Use the demo page.' }, 403);
-
-    if (url.pathname === '/api/status') {
-      const s = modelSettings(env);
-      return json({
-        live: Boolean(env.OPENROUTER_API_KEY),
-        model: s.reasoning ? `${s.model} (reasoning ${s.reasoning})` : s.model,
-        fallback: s.fallback ?? null,
-        langfuse: Boolean(env.LANGFUSE_PUBLIC_KEY && env.LANGFUSE_SECRET_KEY),
-      });
+    if (url.pathname !== '/api/status' && url.pathname !== '/api/screen') {
+      return Response.redirect(new URL(url.pathname.slice(1) + url.search, PAGE).href, 301);
     }
-    if (url.pathname === '/api/screen') return screen(req, env, ctx);
-    return json({ error: 'Not found.' }, 404);
+
+    // Only the demo page may call the API from a browser: same origin (local dev) or the allowed sites.
+    const origin = req.headers.get('origin');
+    const crossSite = origin !== null && origin !== url.origin;
+    if (crossSite && !ALLOWED_ORIGINS.includes(origin)) return json({ error: 'Use the demo page.' }, 403);
+
+    const res =
+      req.method === 'OPTIONS'
+        ? new Response(null, { status: 204 }) // the browser's CORS preflight for the JSON POST
+        : url.pathname === '/api/status'
+          ? status(env)
+          : await screen(req, env, ctx);
+    if (crossSite) {
+      res.headers.set('access-control-allow-origin', origin);
+      res.headers.set('access-control-allow-methods', 'GET, POST');
+      res.headers.set('access-control-allow-headers', 'content-type');
+      res.headers.set('access-control-max-age', '86400');
+      res.headers.set('vary', 'origin');
+    }
+    return res;
   },
 };
+
+/** GET /api/status: whether live mode is on, and with which model. */
+function status(env: Env): Response {
+  const s = modelSettings(env);
+  return json({
+    live: Boolean(env.OPENROUTER_API_KEY),
+    model: s.reasoning ? `${s.model} (reasoning ${s.reasoning})` : s.model,
+    fallback: s.fallback ?? null,
+    langfuse: Boolean(env.LANGFUSE_PUBLIC_KEY && env.LANGFUSE_SECRET_KEY),
+  });
+}
 
 /** POST /api/screen: the Guard first (limits + cache), then the live pipeline, streamed. */
 async function screen(req: Request, env: Env, ctx: Ctx): Promise<Response> {

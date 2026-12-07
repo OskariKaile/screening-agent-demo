@@ -82,4 +82,26 @@ describe('worker: live runs, cache and limits', () => {
     const res = await worker.fetch(new Request('http://127.0.0.1:4240/api/status', { headers: { origin: 'https://elsewhere.example' } }), env as any, { waitUntil: () => {} });
     expect(res.status).toBe(403);
   });
+
+  it('answers the GitHub Pages page with CORS headers, and sends other paths to the page', async () => {
+    const env = { OPENROUTER_API_KEY: 'x', GUARD: fakeGuardNamespace() };
+    const ctx = { waitUntil: () => {} };
+    const page = 'https://oskarikaile.github.io/screening-agent-demo/';
+    const origin = new URL(page).origin;
+    const api = 'https://screening-agent-demo.example.workers.dev';
+
+    const preflight = await worker.fetch(new Request(`${api}/api/screen`, { method: 'OPTIONS', headers: { origin } }), env as any, ctx);
+    expect(preflight.status).toBe(204);
+    expect(preflight.headers.get('access-control-allow-origin')).toBe(origin);
+    expect(preflight.headers.get('access-control-allow-headers')).toBe('content-type');
+
+    const status = await worker.fetch(new Request(`${api}/api/status`, { headers: { origin } }), env as any, ctx);
+    expect(status.status).toBe(200);
+    expect(status.headers.get('access-control-allow-origin')).toBe(origin);
+    expect(((await status.json()) as { live: boolean }).live).toBe(true);
+
+    const other = await worker.fetch(new Request(`${api}/some/page?x=1`), env as any, ctx);
+    expect(other.status).toBe(301);
+    expect(other.headers.get('location')).toBe(`${page}some/page?x=1`);
+  });
 });

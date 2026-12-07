@@ -1,6 +1,7 @@
 // How the page gets a screening run:
 //   mock: runs the shared pipeline right here in the browser with the hand-written answers;
-//   live: asks the local Worker (wrangler dev), which holds the key and streams NDJSON events.
+//   live: asks the Worker (worker/index.ts), which holds the key and streams NDJSON events. Locally
+//   it is the same origin; on GitHub Pages it is the deployed Worker (see vite.config.ts).
 
 import { MOCK_MODEL, mockLlm } from '../core/mock.ts';
 import { runScreening } from '../core/pipeline.ts';
@@ -18,7 +19,7 @@ export interface ApiStatus {
 
 export async function getStatus(): Promise<ApiStatus> {
   try {
-    const res = await fetch('/api/status', { headers: { accept: 'application/json' } });
+    const res = await fetch(`${__API_ORIGIN__}/api/status`, { headers: { accept: 'application/json' } });
     if (!res.ok || !res.headers.get('content-type')?.includes('json')) return { reachable: false, live: false };
     return { reachable: true, ...((await res.json()) as Omit<ApiStatus, 'reachable'>) };
   } catch {
@@ -33,7 +34,7 @@ export function runMock(jobId: string, onEvent: (e: RunEvent) => void): Promise<
 }
 
 export async function runLive(jobId: string, onEvent: (e: RunEvent) => void): Promise<ScreeningRun> {
-  const res = await fetch('/api/screen', {
+  const res = await fetch(`${__API_ORIGIN__}/api/screen`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ jobId }),

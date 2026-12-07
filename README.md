@@ -5,7 +5,8 @@ candidate ("is this person a good fit, in a few plain sentences"). The rule behi
 reads and writes, plain code checks and decides.** Every claim about a CV comes with a quote copied
 from the CV, and code checks that the quote is really there before anything is scored.
 
-Local demo only: not deployed. Everything runs on your machine; mock mode needs no key at all.
+**Live demo: https://oskarikaile.github.io/screening-agent-demo/** (mock mode needs no key; live mode
+calls the model through a Cloudflare Worker). Everything also runs on your machine.
 
 ![The recruiter view: ranked candidates with their fit notes, and the evidence for the selected one](docs/screenshot.png)
 
@@ -81,8 +82,8 @@ says so. A few are planted mistakes for the checks to catch: a malformed first r
 Redaction, the checks, scoring, the note check and the fairness test are the real code in both
 modes.
 
-**Live mode** calls the model through OpenRouter from the local Worker, so the key never reaches
-the browser. Default model `deepseek/deepseek-v4.1-flash` with reasoning effort low, and
+**Live mode** calls the model through OpenRouter from the Cloudflare Worker, so the key never
+reaches the browser. Default model `deepseek/deepseek-v4.1-flash` with reasoning effort low, and
 `anthropic/claude-haiku-5.5` as the backup when it fails or times out (`src/core/llm.ts`). One live
 run is about 21 model calls (1 extraction + a verdict call and a note call per CV, 10 CVs).
 
@@ -90,7 +91,7 @@ run is about 21 model calls (1 extraction + a verdict call and a note call per C
 
 ```bash
 npm install
-npm test                 # 60 tests (vitest)
+npm test                 # 61 tests (vitest)
 npm run dev              # page + API on http://localhost:4240 (mock mode works without a key)
 npm run eval -- mock     # the eval runner on the mock answers (no key)
 ```
@@ -106,6 +107,10 @@ npm run eval -- some/other-model --runs 5 --concurrency 2
 Other scripts: `npm run dev:ui` (page only on :4241, mock mode, live reload), `npm run build`
 (typecheck + build), `npm run data` (bundles `data/**/*.md` into `src/data/texts.gen.ts`; runs
 automatically before dev, test, build and eval).
+
+Deployed in two parts: the page is on GitHub Pages (`.github/workflows/pages.yml` tests it and
+runs `npm run build:pages` on every push), and the API is the Cloudflare Worker (`npm run deploy`,
+with the keys set once as secrets: `npx wrangler secret bulk .dev.vars`).
 
 ## Evals
 
@@ -175,13 +180,14 @@ What the runs show:
 - **Fail closed.** If a model call fails, that CV gets "unclear" everywhere, an error badge and a
   note written by code; the run continues.
 
-## Spam and cost guard (implemented, not deployed)
+## Spam and cost guard
 
 Every live run passes one Durable Object (`Guard` in `worker/index.ts`), a single counter for the
 whole world: 20 requests a minute per visitor, 2 new live runs a minute and 10 a day per visitor,
 and 100 new runs a day in total, a hard cap on the daily bill. A run that finished without errors
-is cached (same prompts, model, ad and CVs), so asking again costs nothing. Only the page's own
-origin may call the API. The live run streams progress to the page as NDJSON.
+is cached (same prompts, model, ad and CVs), so asking again costs nothing. Only the demo page may
+call the API (its own origin locally, the GitHub Pages origin when deployed). The live run streams
+progress to the page as NDJSON.
 `tests/worker.test.ts` runs this path with a fake model and an in-memory Durable Object.
 
 ## Langfuse (optional)
@@ -210,6 +216,7 @@ src/core/                         the pipeline: redact, evidence, score, note-ch
 src/data/                         dataset (jobs, candidates, reference requirements), mock answers
 src/ui/                           React + Tailwind page (small shadcn-style components)
 worker/index.ts                   Cloudflare Worker: /api/status, /api/screen, the Guard
+.github/workflows/pages.yml       tests, builds and publishes the page to GitHub Pages
 evals/                            cases.ts (labels), run.ts (runner), results.md / results.json
 tests/                            vitest: evidence, redaction, scoring + fairness, JSON validation,
                                   note check, pipeline + Langfuse, worker, UI render

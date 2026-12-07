@@ -110,9 +110,9 @@ export function App() {
   const job = jobById(jobId)!;
   const liveAvailable = Boolean(status?.live);
   const liveHint = !status
-    ? 'Checking the local API…'
+    ? 'Checking the API…'
     : !status.reachable
-      ? 'Live needs the local Worker (npm run dev).'
+      ? 'Live is not reachable right now (locally: npm run dev).'
       : !status.live
         ? 'Live needs OPENROUTER_API_KEY in .dev.vars.'
         : `Live: ${status.model}`;
