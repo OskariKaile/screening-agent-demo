@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "screening-agent-demo",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  // Local only for now: `npm run dev` serves the built page from dist/ and the API from the Worker.
+  // Only /api/* reaches the Worker code; everything else is a static file.
+  "assets": { "directory": "./dist", "run_worker_first": ["/api/*"] },
+  // The model, its reasoning effort and the backup model are set in src/core/llm.ts.
+  // To try another without a code change, add vars MODEL / MODEL_REASONING / FALLBACK_MODEL in .dev.vars.
+  // One global "Guard" counts every live run (per-visitor limits + daily cap) and caches finished runs.
+  // SQLite-backed Durable Objects are on the Workers free plan.
+  "durable_objects": { "bindings": [{ "name": "GUARD", "class_name": "Guard" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Guard"] }],
+  "observability": { "enabled": true }
+}

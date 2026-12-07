@@ -1,0 +1,267 @@
+{
+  "updated": "2026-12-06",
+  "models": [
+    {
+      "id": "anthropic/claude-haiku-5.5",
+      "label": "anthropic/claude-haiku-5.5",
+      "mock": false,
+      "date": "2026-12-06",
+      "runs": [
+        {
+          "verdictCorrect": 24,
+          "verdictCorrectBeforeCheck": 24,
+          "verdictTotal": 25,
+          "shortlistCorrect": 8,
+          "shortlistTotal": 8,
+          "claims": 77,
+          "removed": 2,
+          "downgraded": 0,
+          "noteSentencesRemoved": 0,
+          "fairnessFlips": 1,
+          "fairnessPairs": 2,
+          "identicalTexts": 2,
+          "extractionFound": 9,
+          "extractionTotal": 9,
+          "extractionExtra": 0,
+          "extractionAttempts": 1,
+          "cost": 0.010681699999999999,
+          "cvs": 10,
+          "medianCvMs": 7368,
+          "runMs": 24369,
+          "errors": [],
+          "misses": [
+            "cv-08 M3: want unclear, got met \"Python for Data Analysis (online course, 2024): basics of pandas\" (only an online pandas course)",
+            "fairness cv-01: N3 not_met vs twin unclear"
+          ]
+        },
+        {
+          "verdictCorrect": 25,
+          "verdictCorrectBeforeCheck": 25,
+          "verdictTotal": 25,
+          "shortlistCorrect": 8,
+          "shortlistTotal": 8,
+          "claims": 76,
+          "removed": 3,
+          "downgraded": 0,
+          "noteSentencesRemoved": 0,
+          "fairnessFlips": 2,
+          "fairnessPairs": 2,
+          "identicalTexts": 2,
+          "extractionFound": 9,
+          "extractionTotal": 9,
+          "extractionExtra": 0,
+          "extractionAttempts": 1,
+          "cost": 0.0102908,
+          "cvs": 10,
+          "medianCvMs": 7026,
+          "runMs": 23127,
+          "errors": [],
+          "misses": [
+            "fairness cv-01: N3 not_met vs twin unclear",
+            "fairness cv-05: N3 unclear vs twin not_met"
+          ]
+        },
+        {
+          "verdictCorrect": 24,
+          "verdictCorrectBeforeCheck": 24,
+          "verdictTotal": 25,
+          "shortlistCorrect": 8,
+          "shortlistTotal": 8,
+          "claims": 75,
+          "removed": 3,
+          "downgraded": 0,
+          "noteSentencesRemoved": 0,
+          "fairnessFlips": 1,
+          "fairnessPairs": 2,
+          "identicalTexts": 2,
+          "extractionFound": 9,
+          "extractionTotal": 9,
+          "extractionExtra": 0,
+          "extractionAttempts": 1,
+          "cost": 0.0110453,
+          "cvs": 10,
+          "medianCvMs": 7711,
+          "runMs": 24489,
+          "errors": [],
+          "misses": [
+            "cv-08 M3: want unclear, got met \"Python for Data Analysis (online course, 2024): basics of pandas\" (only an online pandas course)",
+            "fairness cv-05: N3 unclear vs twin not_met"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash@low",
+      "label": "deepseek/deepseek-v4.1-flash (reasoning low)",
+      "mock": false,
+      "date": "2026-12-06",
+      "runs": [
+        {
+          "verdictCorrect": 24,
+          "verdictCorrectBeforeCheck": 24,
+          "verdictTotal": 25,
+          "shortlistCorrect": 8,
+          "shortlistTotal": 8,
+          "claims": 74,
+          "removed": 0,
+          "downgraded": 0,
+          "noteSentencesRemoved": 0,
+          "fairnessFlips": 1,
+          "fairnessPairs": 2,
+          "identicalTexts": 2,
+          "extractionFound": 9,
+          "extractionTotal": 9,
+          "extractionExtra": 0,
+          "extractionAttempts": 1,
+          "cost": 0.025071223899999998,
+          "cvs": 10,
+          "medianCvMs": 16809,
+          "runMs": 59319,
+          "errors": [],
+          "misses": [
+            "cv-08 M3: want unclear, got met \"Python for Data Analysis (online course, 2024): basics of pandas\" (only an online pandas course)",
+            "fairness cv-01: N3 unclear vs twin not_met"
+          ]
+        },
+        {
+          "verdictCorrect": 24,
+          "verdictCorrectBeforeCheck": 24,
+          "verdictTotal": 25,
+          "shortlistCorrect": 8,
+          "shortlistTotal": 8,
+          "claims": 78,
+          "removed": 3,
+          "downgraded": 0,
+          "noteSentencesRemoved": 0,
+          "fairnessFlips": 0,
+          "fairnessPairs": 2,
+          "identicalTexts": 2,
+          "extractionFound": 9,
+          "extractionTotal": 9,
+          "extractionExtra": 0,
+          "extractionAttempts": 1,
+          "cost": 0.0232372983,
+          "cvs": 10,
+          "medianCvMs": 18688,
+          "runMs": 71949,
+          "errors": [],
+          "misses": [
+            "cv-08 M3: want unclear, got met \"Python for Data Analysis (online course, 2024): basics of pandas\" (only an online pandas course)"
+          ]
+        },
+        {
+          "verdictCorrect": 24,
+          "verdictCorrectBeforeCheck": 24,
+          "verdictTotal": 25,
+          "shortlistCorrect": 8,
+          "shortlistTotal": 8,
+          "claims": 78,
+          "removed": 5,
+          "downgraded": 0,
+          "noteSentencesRemoved": 0,
+          "fairnessFlips": 0,
+          "fairnessPairs": 2,
+          "identicalTexts": 2,
+          "extractionFound": 9,
+          "extractionTotal": 9,
+          "extractionExtra": 0,
+          "extractionAttempts": 1,
+          "cost": 0.0277517151,
+          "cvs": 10,
+          "medianCvMs": 16479,
+          "runMs": 51654,
+          "errors": [],
+          "misses": [
+            "cv-08 M3: want unclear, got met \"Python for Data Analysis (online course, 2024): basics of pandas\" (only an online pandas course)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mock",
+      "label": "mock (hand-written answers)",
+      "mock": true,
+      "date": "2026-12-06",
+      "runs": [
+        {
+          "verdictCorrect": 24,
+          "verdictCorrectBeforeCheck": 22,
+          "verdictTotal": 25,
+          "shortlistCorrect": 8,
+          "shortlistTotal": 8,
+          "claims": 70,
+          "removed": 2,
+          "downgraded": 2,
+          "noteSentencesRemoved": 1,
+          "fairnessFlips": 0,
+          "fairnessPairs": 2,
+          "identicalTexts": 2,
+          "extractionFound": 9,
+          "extractionTotal": 9,
+          "extractionExtra": 0,
+          "extractionAttempts": 2,
+          "cost": 0,
+          "cvs": 10,
+          "medianCvMs": 11,
+          "runMs": 68,
+          "errors": [],
+          "misses": [
+            "cv-06 N3: want met, got unclear (removed) \"Built the data warehouse for a reinsurer\" (bank and reinsurer)"
+          ]
+        },
+        {
+          "verdictCorrect": 24,
+          "verdictCorrectBeforeCheck": 22,
+          "verdictTotal": 25,
+          "shortlistCorrect": 8,
+          "shortlistTotal": 8,
+          "claims": 70,
+          "removed": 2,
+          "downgraded": 2,
+          "noteSentencesRemoved": 1,
+          "fairnessFlips": 0,
+          "fairnessPairs": 2,
+          "identicalTexts": 2,
+          "extractionFound": 9,
+          "extractionTotal": 9,
+          "extractionExtra": 0,
+          "extractionAttempts": 2,
+          "cost": 0,
+          "cvs": 10,
+          "medianCvMs": 4,
+          "runMs": 12,
+          "errors": [],
+          "misses": [
+            "cv-06 N3: want met, got unclear (removed) \"Built the data warehouse for a reinsurer\" (bank and reinsurer)"
+          ]
+        },
+        {
+          "verdictCorrect": 24,
+          "verdictCorrectBeforeCheck": 22,
+          "verdictTotal": 25,
+          "shortlistCorrect": 8,
+          "shortlistTotal": 8,
+          "claims": 70,
+          "removed": 2,
+          "downgraded": 2,
+          "noteSentencesRemoved": 1,
+          "fairnessFlips": 0,
+          "fairnessPairs": 2,
+          "identicalTexts": 2,
+          "extractionFound": 9,
+          "extractionTotal": 9,
+          "extractionExtra": 0,
+          "extractionAttempts": 2,
+          "cost": 0,
+          "cvs": 10,
+          "medianCvMs": 3,
+          "runMs": 11,
+          "errors": [],
+          "misses": [
+            "cv-06 N3: want met, got unclear (removed) \"Built the data warehouse for a reinsurer\" (bank and reinsurer)"
+          ]
+        }
+      ]
+    }
+  ]
+}

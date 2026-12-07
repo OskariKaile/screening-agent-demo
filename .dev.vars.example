@@ -1,0 +1,16 @@
+# Copy this file to .dev.vars (git-ignored) and fill in your own values.
+# `npm run dev` (wrangler) and `npm run eval` both read .dev.vars.
+
+# OpenRouter key for live mode. Leave empty to use mock mode only.
+OPENROUTER_API_KEY=
+
+# Optional overrides (defaults live in src/core/llm.ts)
+# MODEL=deepseek/deepseek-v4.1-flash
+# MODEL_REASONING=low
+# FALLBACK_MODEL=anthropic/claude-haiku-5.5
+
+# Optional Langfuse tracing. If the two keys are empty, tracing is skipped silently.
+LANGFUSE_PUBLIC_KEY=
+LANGFUSE_SECRET_KEY=
+# EU region by default; LANGFUSE_BASE_URL (Langfuse's own name) works too
+LANGFUSE_BASEURL=https://cloud.langfuse.com
